@@ -28,7 +28,7 @@ The system provides an administrative interface for recording, managing, viewing
 | Application Type | Web-based Application |
 | Main User | Administrator |
 | Development Technology | PHP |
-| Database | To be confirmed |
+| Database | MySQL |
 
 ## Documentation
 
