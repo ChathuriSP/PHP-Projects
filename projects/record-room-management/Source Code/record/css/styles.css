@@ -63,7 +63,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   font-size: 1rem;
   font-weight: 400;
-/*  line-height: 1.5;*/
+  line-height: 1.5;
   color: #212529;
   text-align: left;
   background-color: #fff;
@@ -6136,13 +6136,13 @@ button.bg-light:focus {
 }
 
 .bg-dark {
-  background-color: #710101 !important;
+  background-color: #861212 !important;
 }
 
 a.bg-dark:hover, a.bg-dark:focus,
 button.bg-dark:hover,
 button.bg-dark:focus {
-  background-color: #1d2124 !important;
+  background-color: #861212 !important;
 }
 
 .bg-white {
@@ -10131,10 +10131,8 @@ body {
 .sb-sidenav .sb-sidenav-menu .nav .nav-link {
   display: flex;
   align-items: center;
-/*
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
-*/
   position: relative;
 }
 .sb-sidenav .sb-sidenav-menu .nav .nav-link .sb-nav-link-icon {
@@ -10153,12 +10151,12 @@ body {
   flex-direction: column;
 }
 .sb-sidenav .sb-sidenav-footer {
-  padding: 0.75rem;
+/*  padding: 0.75rem;*/
   flex-shrink: 0;
 }
 
 .sb-sidenav-dark {
-  background-color: #4d0101;
+  background-color: #600b0b;
   color: rgba(255, 249, 249, 0.5);
 }
 .sb-sidenav-dark .sb-sidenav-menu .sb-sidenav-menu-heading {
@@ -10182,8 +10180,8 @@ body {
 .sb-sidenav-dark .sb-sidenav-menu .nav-link.active .sb-nav-link-icon {
   color: #fff;
 }
-.sb-sidenav-dark .sb-sidenav-footer {
-  background-color: #710101;
+.sb-sidenav-dark .sb-sidenav-footer{
+  background-color: #861212;
 }
 
 .sb-sidenav-light {
