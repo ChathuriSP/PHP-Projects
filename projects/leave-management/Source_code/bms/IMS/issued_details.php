@@ -1,0 +1,199 @@
+<?php
+session_start();
+//error_reporting(0);
+include('includes/config.php');
+include('includes/connectiondb.php');
+date_default_timezone_set("Asia/Colombo");
+
+$total_qty="";
+
+
+ ?>
+	
+	<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>IMS - SSB</title>
+        <link href="css/styles.css" rel="stylesheet" />
+        <link href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap4.min.css" rel="stylesheet" crossorigin="anonymous" />
+		        <link href="http://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+        <link href="../assets/plugins/material-preloader/css/materialPreloader.min.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/js/all.min.js" crossorigin="anonymous"></script>
+		
+<!--				<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">-->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<!--<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>-->
+		
+		<script>
+    $(document).ready(function(){
+        $(".btn").click(function(){
+            $("#myModal").modal('show');
+        });
+    });
+</script>
+<style>
+    .btnpopup{ margin: 5px;
+    }
+	
+	 .table td{	    padding: 0rem; padding-left:0.2rem;
+		}
+	
+	 .table th{	    padding: 0.25rem;}
+		
+	.btn-group-lg>.btn, .btn-lg{
+	padding: 0.25rem 0.5rem; 
+	font-size: 1rem;
+	}
+	.table-responsive{ font-size: 13px;}
+	.card-body{
+            
+            padding : 0.5rem;
+}
+	
+</style>
+    </head>
+    <body class="sb-nav-fixed">
+ <?php include('includes/header.php');?>
+		<!--sidebar-->
+		<div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+                <?php include('includes/sidebar.php');?>
+            </div>
+            <div id="layoutSidenav_content">
+                <main>
+				
+                    <div class="container-fluid">
+                        <h4 class="mt-4">Inventory Details</h4>
+                  <div class="row">
+			 <div class="card-body">
+                 
+				
+				 
+				    <button type="button" class="btn btn-primary btn-sm" style="width:100px; height:30px;"><a href="inv_managecategories.php" style=" color:#FFFFFF;">Categories </a></button>
+				   <button type="button" class="btn btn-success btn-sm" style="width:100px; height:30px;"><a href="inv_managesuppliers.php" style=" color:#FFFFFF;">Supplier </a></button>
+				   <button type="button" class="btn btn-danger btn-sm" style="width:100px; height:30px;"><a href="inv_managereceiveitems.php" style=" color:#FFFFFF;">Items</a></button>
+				   <button type="button" style=" background-color: #FF33FF; border: none; width:100px; height:30px;" class="btn btn-primary btn-sm"><a href="inv_receiveditems.php" style=" color:#FFFFFF;">Received Items </a></button>
+				   <button type="button" style=" background-color: #9999FF; border: none; width:100px; height:30px;" class="btn btn-primary btn-sm"><a href="inv_issueitems.php" style=" color:#FFFFFF;">Issue Items </a></button>
+				   <button type="button" style=" background-color: #AC5959; border: none; height:30px;" class="btn btn-primary btn-sm"><a href="inv_instock_items.php" style=" color:#FFFFFF;">In Stock Items </a></button>
+				   
+				    <button type="button" style=" background-color: #CC33CC; border: none;  height:30px;" class="btn btn-primary btn-sm"><a href="issued_details.php" style=" color:#FFFFFF;">Inventory Details </a></button>
+					<button type="button" style=" background-color: #E67815; border: none;  height:30px;" class="btn btn-primary btn-sm"><a href="inv_removed_item_list.php" style=" color:#FFFFFF;">Removed Inventory Items </a></button>
+                        </div>           </div>
+                        <br>
+ <!---->                       
+                        <div class="container">
+						
+                        <div class="row" >
+						<div class="col-lg-2">
+                            </div>
+						 <div class="col-lg-8" style="background-color: #3F8BC9;">
+<br>
+
+<div class=" card mb-4" >
+    
+                            <div class="card-body" >
+                                <div class="table-responsive">
+  
+								   <table class="table table-bordered" id="dataTable" cellspacing="0">
+                                      <thead>
+                                        <tr class="table-active">
+                                            <th>Sr no</th>
+											<th>Item Name</th>
+                                            <th>Total Quantity</th>
+                                            <!--<th width="15%">Status</th>-->
+                                        </tr>
+                                    </thead>
+									<tbody>
+                                       
+	<?php $sql = "SELECT * from inv_item";
+$query = $dbh -> prepare($sql);
+$query->execute();
+$results=$query->fetchAll(PDO::FETCH_OBJ);
+$cnt=1;
+if($query->rowCount() > 0)
+{
+foreach($results as $result)
+{  
+$itemID=$result->item_id;
+
+
+$sql2 = "SELECT * from inv_stock where item_id=:itemID";
+$query2 = $dbh -> prepare($sql2);
+$query2->bindParam(':itemID',$itemID,PDO::PARAM_STR);
+$query2->execute();
+$results2=$query2->fetchAll(PDO::FETCH_OBJ);
+foreach($results2 as $result2)
+{
+$r_qty = $result2->r_qty;
+$issue_qty = $result2->issue_qty;
+$remove_qty = $result2->remove_qty;
+
+$total_qty=(int)$total_qty+(int)$r_qty;
+
+    						
+ 	$total_qty=$total_qty-(int)$issue_qty-(int)$remove_qty;	}
+
+if ($total_qty > 0 ) {
+
+
+
+
+             ?>  
+  
+	  
+	  
+	  
+	  
+<tr>
+                                            <td> <?php echo htmlentities($cnt);?></td>
+											<td style="background-color: #FFFFB3;"><a href="inv_view_item_details.php?item_id=<?php echo htmlentities($result->item_id);?>"><?php echo htmlentities($result->item_name);?></a></td>
+											<td><?php echo htmlentities($result2->total_qty);?></td>
+											
+<!---->											
+											
+                                            <!--<td><a href="editissueitems.php?issue_item_id=<?php //echo htmlentities($result->issue_item_id);?>"><i class="material-icons">mode_edit</i></a>
+                                                <a  href="manageissueitems.php?del=<?php //echo htmlentities($result->issue_item_id);?>" onClick="return confirm('Do you want to delete?');"> <i class="material-icons btn-danger">delete_forever</i></a></td>-->
+												
+<!---->												
+                                        </tr>
+                                         <?php $cnt++;}} }?>
+                                            
+                                    </tbody>
+                                </table>
+
+                            </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                            
+							</div>      
+   <!----------->                         
+                             
+                        </div></div>
+                </main>
+				
+ <!------ Footer------->               
+              <?php
+    include('includes/footer.php');
+    
+    ?>
+   </div>
+        </div>        
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js" crossorigin="anonymous"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="js/scripts.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+        <script src="assets/demo/chart-area-demo.js"></script>
+        <script src="assets/demo/chart-bar-demo.js"></script>
+        <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap4.min.js" crossorigin="anonymous"></script>
+        <script src="assets/demo/datatables-demo.js"></script>
+    </body>
+</html>

@@ -1,0 +1,191 @@
+<?php
+session_start();
+error_reporting(0);
+include('includes/config.php');
+ include('includes/connectiondb.php');
+if(strlen($_SESSION['alogin'])==0)
+    {   
+header('location:/index.php');
+}
+else{
+  $eid=$_SESSION['alogin']; 
+if(isset($_POST['update']))
+{
+  date_default_timezone_set('Asia/Colombo');
+//include('includes/connectiondb.php'); 
+    
+$empid=$_POST['empID'];
+
+    
+    $filetemp=$_FILES['image']['tmp_name'];
+                  $filename=$_FILES['image']['name'];
+                  $filetype=$_FILES['image']['type'];
+                  $filepath='assets/signature/'.$filename;
+                  move_uploaded_file($filetemp, $filepath);
+  
+    
+    if(!empty($filename)){
+         $sqlADDEMP=mysqli_query($conn,"INSERT INTO supervicer_sign(emp_id,sign) VALUES('$empid','$filename')");
+     
+    }
+    else{
+        $msg='Select file to insert';
+    }
+    
+     
+    
+
+
+if($sqlADDEMP)
+{
+$msg="Employee record added Successfully";
+     header('Location: signature.php');
+}
+else 
+{
+$error="Something went wrong. Please try again";
+}
+mysqli_close($conn);
+    
+}
+
+    ?>
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Dashboard - SB Admin</title>
+        <link href="css/styles.css" rel="stylesheet" />
+        <link href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap4.min.css" rel="stylesheet" crossorigin="anonymous" />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/js/all.min.js" crossorigin="anonymous"></script>
+    </head>
+    <body class="sb-nav-fixed">
+    <?php
+         include('includes/header.php');
+    ?>
+        <div id="layoutSidenav">
+            <div id="layoutSidenav_nav">
+            <?php
+         
+        include('includes/sidebar.php');
+    ?>    
+                
+            </div>
+            
+        <?php 
+$eid=$_SESSION['alogin'];
+$sql = "SELECT * from tblemployees where NIC=:eid";
+$query = $dbh -> prepare($sql);
+$query -> bindParam(':eid',$eid, PDO::PARAM_STR);
+$query->execute();
+$results=$query->fetchAll(PDO::FETCH_OBJ);
+$cnt=1;
+if($query->rowCount() > 0)
+{
+    foreach($results as $result)
+        
+{  
+    $date=$result->Dob;
+    $IDEMPLOYEE=$result->EmpId;
+        $date=date("Y-m-d",strtotime($date));
+    ?>
+            <div id="layoutSidenav_content">
+               <main>
+                    <div class="container-fluid">
+                        <h2 class="mt-2 ">My Profile</h2>
+                        <ol class="breadcrumb mb-2">
+                            <li class="breadcrumb-item"><a href="dashboard.php">Dashboard</a></li>
+                            <li class="breadcrumb-item active">My Signature</li>
+                        </ol>
+                          <div class="col-lg-12">
+                              <div class="card-body">
+                                  
+     <?php if($error){?><div class="errorWrap btn-danger"><strong>ERROR</strong>:<?php echo $error; htmlentities($error); ?> </div><?php } 
+                else if($msg){?><div class="succWrap btn-success"><strong>SUCCESS</strong>:<?php echo htmlentities($msg); ?> </div><?php }?>
+                                        <form id="example-form" method="post" name="addemp" enctype = "multipart/form-data">
+                                            
+                                             
+                                            <div class="form-row">
+                                                
+                                                 <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label class="small mb-1" for="firstName">Your  Name</label>
+                                                        <input id="empID" name="empID" value="<?php echo htmlentities($result->EmpId);?>" type="text" required hidden>
+                                                       
+                                                        <input class="form-control" id="firstName" name="firstName" value="<?php echo htmlentities($result->FirstName);?>" type="text" required readonly>
+                                                    </div>
+                                                </div>
+                                             
+                                            </div>
+                                        
+                                           <?php
+                                                 $queryde=mysqli_query($conn,"select * from supervicer_sign where emp_id='$IDEMPLOYEE'");
+                                                $fech_rowde=mysqli_fetch_array($queryde);
+                                            ?>
+                                         
+                                                 <div class="form-row">
+                                                
+                                                
+                                                   <div class="col-md-5">
+                                                    <div class="form-group">
+                                                        <input type="file"  name="image" id="image"  onchange="loadFile(event)">
+                                                        <img src="assets/signature/<?php echo $fech_rowde['sign'];  ?>" id="output"  width="250px" height="150px"/>
+                                                    </div>
+                                                </div>
+                                                    
+                                            </div>
+                                            <div class="form-row">
+                                                
+                                                
+                                                   <div class="col-md-6">
+                                            <div class="form-group ">
+<!--                                                <a class="btn btn-primary btn-block" href="login.html">Create Account</a>-->
+                                                <input type="submit" name="update"  id="update" class="btn btn-primary btn-block" value="Add Your Signature">
+<!--                                                <button type="submit" name="update"  id="update" class="btn btn-primary btn-block">UPDATE</button>-->
+                                            </div>
+                                                </div></div>
+                                        </form>
+                                    </div>
+                                   
+                              
+                            </div>
+        <?php
+    }}
+        ?>
+                        
+<!--
+                        <div style="height: 100vh;"></div>
+                        <div class="card mb-4"><div class="card-body">When scrolling, the navigation stays at the top of the page. This is the end of the static navigation demo.</div></div>
+-->
+                    </div>
+                </main>
+ <!------ Footer------->               
+              <?php
+    include('includes/footer.php');
+    
+    ?>
+            </div>
+        </div>
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js" crossorigin="anonymous"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+        <script src="js/scripts.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+        <script src="assets/demo/chart-area-demo.js"></script>
+        <script src="assets/demo/chart-bar-demo.js"></script>
+        <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap4.min.js" crossorigin="anonymous"></script>
+        <script src="assets/demo/datatables-demo.js"></script>
+        <script type="application/javascript">
+                               var loadFile = function(event) {
+                                    var image = document.getElementById('output');
+                                    image.src = URL.createObjectURL(event.target.files[0]);
+                                };
+                            </script>
+    </body>
+</html>
+<?php } ?>
