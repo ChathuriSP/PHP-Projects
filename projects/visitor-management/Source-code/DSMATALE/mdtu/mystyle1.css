@@ -1,0 +1,71 @@
+body{
+	background-image:url(image/body.jpg);
+}
+.myDiv1 {
+  border: 1px outset black;
+  border-radius: 20px 20px 20px 20px;
+  width:1050px;
+  height:75px;
+  text-align:center;
+  margin: auto;
+  background-image:url(image/div.jpg);
+  
+}
+a:link {
+  color: white;
+  display: inline-block;
+  font-weight:bold;
+  font-size:15px;
+  text-align: left;
+  text-decoration: none;
+  padding: 10px 10px;
+  border-radius: 10px 10px 10px 10px;
+  
+}
+a:visited{
+	 color:05264a;
+}
+
+a:hover,a:active {
+   color:white;
+   background-color:black;
+   padding: 5px 9px;
+   border-radius: 10px 10px 10px 10px;
+   
+}
+
+.myDiv2 {
+  border: 1px outset black;
+  border-radius: 20px 20px 20px 20px;
+  width:1050px;
+  height:500px;
+  text-align: center;
+  margin: auto;
+  background-image:url(image/buildingnew.jpg);
+}
+
+table{
+	width:800px;
+	margin:0 auto 0 auto;
+	text-align:center;
+	margin-top:30px;
+	font-size:25px;
+}
+
+.myDiv3 {
+  border: 1px outset black;
+  border-radius: 20px 20px 20px 20px;
+  width:1050px;
+  height:200px;
+  text-align:left;
+  margin: auto;
+  background-image:url(image/div.jpg);
+  position: relative;
+  animation: mymove 10s infinite;
+}
+
+@keyframes mymove {
+  from {left: 200px;}
+  to {left: 0px;}
+}
+
